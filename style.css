@@ -1,0 +1,265 @@
+/* Mengatur font dan background dasar */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Layout Form Input */
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+h2,
+h3,
+h4 {
+    color: #2c3e50;
+    margin-top: 0;
+}
+
+/* Default Grid untuk Laptop/PC */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.mt-2 {
+    margin-top: 10px;
+}
+
+.mt-4 {
+    margin-top: 20px;
+}
+
+.full-width {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-sm {
+    font-size: 0.9em;
+}
+
+/* Form Elements */
+input,
+textarea,
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Tombol */
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 5px 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.btn-primary {
+    background-color: #0d6efd;
+    color: white;
+}
+
+.btn-success {
+    background-color: #198754;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN (KHUSUS TAMPILAN HP)
+========================================= */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+        /* Kurangi jarak pinggir layar di HP */
+    }
+
+    .card {
+        padding: 15px;
+        /* Kotak input lebih rapat di HP */
+    }
+
+    /* Mengubah input yang menyamping jadi turun ke bawah */
+    .grid-2,
+    .grid-3 {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    /* Penyesuaian tabel info agar rapi di HP */
+    .info-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .info-table tr {
+        display: block;
+        margin-bottom: 10px;
+        border-bottom: 1px dashed #ccc;
+        padding-bottom: 5px;
+    }
+
+    /* Agar tabel nilai bisa digeser ke kanan/kiri (scroll) jika layar kurang lebar */
+    .data-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    /* Tanda tangan berjejer ke bawah di HP */
+    .ttd-box {
+        width: 100% !important;
+        margin-top: 20px;
+    }
+}
+
+/* =========================================
+   STYLE KHUSUS UNTUK HALAMAN CETAK RAPOT (A4)
+========================================= */
+.print-container {
+    max-width: 210mm;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.header hr {
+    border: 1.5px solid black;
+}
+
+.info-table {
+    width: 100%;
+    margin-bottom: 20px;
+    border-collapse: collapse;
+}
+
+.info-table td {
+    padding: 5px 0;
+}
+
+.section-title {
+    background-color: #e9ecef;
+    padding: 5px;
+    margin-bottom: 10px;
+    border-left: 4px solid #343a40;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.data-table th,
+.data-table td {
+    border: 1px solid #000;
+    padding: 8px;
+}
+
+.data-table th {
+    background-color: #f8f9fa;
+}
+
+.box-catatan {
+    border: 1px solid #000;
+    padding: 10px;
+    min-height: 100px;
+}
+
+.ttd-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.ttd-box {
+    width: 45%;
+}
+
+/* Saat tombol print ditekan (mengembalikan desain seperti laptop) */
+@media print {
+    body {
+        background-color: white;
+        padding: 0;
+    }
+
+    .hide-on-print {
+        display: none !important;
+    }
+
+    .print-container {
+        box-shadow: none;
+        width: 100%;
+        padding: 0;
+        display: block;
+    }
+
+    @page {
+        margin: 15mm;
+    }
+
+    /* Paksa tabel dan layout kembali normal di kertas print, abaikan settingan HP */
+    .data-table {
+        display: table;
+        white-space: normal;
+    }
+
+    .info-table tr {
+        display: table-row;
+        border-bottom: none;
+    }
+
+    .info-table td {
+        display: table-cell;
+        width: auto;
+    }
+
+    .ttd-box {
+        width: 45% !important;
+    }
+}

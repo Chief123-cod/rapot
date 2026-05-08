@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Rapot Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container hide-on-print">
+        <h2>Form Input Rapot Siswa</h2>
+        <p>Silakan lengkapi data berdasarkan panduan penilaian sekolah.</p>
+
+        <div class="card">
+            <h3>1. Identitas Siswa & Sekolah</h3>
+            <div class="grid-2">
+                <input type="text" id="iNama" placeholder="Nama Lengkap Siswa">
+                <input type="text" id="iNisn" placeholder="NISN">
+                <input type="text" id="iKelas" placeholder="Kelas (Contoh: VII-A)">
+                <input type="text" id="iSemester" placeholder="Semester (Ganjil/Genap)">
+                <input type="text" id="iSekolah" placeholder="Nama Sekolah">
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>2. Nilai Mata Pelajaran & Capaian</h3>
+            <p><small>Masukkan nilai rata-rata Tugas, Ujian, dan Praktik/Proyek.</small></p>
+
+            <h4>Pendidikan Agama</h4>
+            <div class="grid-3">
+                <input type="number" id="iAgamaTugas" placeholder="Nilai Tugas">
+                <input type="number" id="iAgamaUjian" placeholder="Nilai Ujian">
+                <input type="number" id="iAgamaPraktik" placeholder="Nilai Praktik">
+            </div>
+            <input type="text" id="iAgamaDeskripsi"
+                placeholder="Deskripsi capaian kompetensi (Contoh: Sangat baik dalam memahami konsep...)"
+                class="full-width">
+            <br><br>
+
+            <h4>Matematika</h4>
+            <div class="grid-3">
+                <input type="number" id="iMtkTugas" placeholder="Nilai Tugas">
+                <input type="number" id="iMtkUjian" placeholder="Nilai Ujian">
+                <input type="number" id="iMtkPraktik" placeholder="Nilai Praktik">
+            </div>
+            <input type="text" id="iMtkDeskripsi" placeholder="Deskripsi capaian kompetensi" class="full-width">
+        </div>
+
+        <div class="card">
+            <h3>3. Kehadiran</h3>
+            <div class="grid-3">
+                <input type="number" id="iSakit" placeholder="Sakit (Hari)">
+                <input type="number" id="iIzin" placeholder="Izin (Hari)">
+                <input type="number" id="iAlfa" placeholder="Tanpa Keterangan (Hari)">
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>4. Sikap, Ekstrakurikuler, & Prestasi</h3>
+            <input type="text" id="iSikap"
+                placeholder="Penilaian Sikap (Contoh: Disiplin dan tanggung jawab sangat baik)" class="full-width">
+            <input type="text" id="iEkskul" placeholder="Ekstrakurikuler & Nilai (Contoh: Pramuka - Baik)"
+                class="full-width mt-2">
+            <input type="text" id="iPrestasi" placeholder="Prestasi (Contoh: Juara 1 Lomba Pidato Tingkat Kota)"
+                class="full-width mt-2">
+        </div>
+
+        <div class="card">
+            <h3>5. Catatan Wali Kelas & Keputusan</h3>
+            <textarea id="iCatatan" placeholder="Saran dan evaluasi dari wali kelas..." rows="3"
+                class="full-width"></textarea>
+            <select id="iKenaikan" class="full-width mt-2">
+                <option value="">-- Pilih Status Kenaikan --</option>
+                <option value="Naik ke Kelas Berikutnya">Naik Kelas</option>
+                <option value="Tinggal di Kelas Ini">Tinggal Kelas</option>
+                <option value="Lulus dari Sekolah Ini">Lulus</option>
+            </select>
+        </div>
+
+        <button class="btn btn-primary" onclick="generateRapot()">Buat Rapot</button>
+    </div>
+
+    <div id="printArea" class="print-container" style="display: none;">
+        <div class="header">
+            <h2>LAPORAN HASIL BELAJAR SISWA</h2>
+            <h3 id="pSekolah">NAMA SEKOLAH</h3>
+            <hr>
+        </div>
+
+        <table class="info-table">
+            <tr>
+                <td width="20%">Nama Peserta Didik</td>
+                <td width="30%">: <strong id="pNama"></strong></td>
+                <td width="20%">Kelas</td>
+                <td width="30%">: <span id="pKelas"></span></td>
+            </tr>
+            <tr>
+                <td>NISN</td>
+                <td>: <span id="pNisn"></span></td>
+                <td>Semester</td>
+                <td>: <span id="pSemester"></span></td>
+            </tr>
+        </table>
+
+        <h4 class="section-title">A. Nilai Akademik & Capaian Kompetensi</h4>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th width="5%">No</th>
+                    <th width="20%">Mata Pelajaran</th>
+                    <th width="15%">Nilai Akhir</th>
+                    <th width="60%">Capaian Kompetensi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="text-center">1</td>
+                    <td>Pendidikan Agama</td>
+                    <td class="text-center"><strong id="pAgamaNilai"></strong></td>
+                    <td id="pAgamaDeskripsi" class="text-sm"></td>
+                </tr>
+                <tr>
+                    <td class="text-center">2</td>
+                    <td>Matematika</td>
+                    <td class="text-center"><strong id="pMtkNilai"></strong></td>
+                    <td id="pMtkDeskripsi" class="text-sm"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4 class="section-title">B. Ekstrakurikuler, Prestasi, dan Karakter</h4>
+        <table class="data-table">
+            <tr>
+                <td width="30%">Sikap & Karakter</td>
+                <td id="pSikap"></td>
+            </tr>
+            <tr>
+                <td>Ekstrakurikuler</td>
+                <td id="pEkskul"></td>
+            </tr>
+            <tr>
+                <td>Prestasi</td>
+                <td id="pPrestasi"></td>
+            </tr>
+        </table>
+
+        <div class="grid-2 mt-4">
+            <div>
+                <h4 class="section-title">C. Kehadiran</h4>
+                <table class="data-table">
+                    <tr>
+                        <td width="50%">Sakit</td>
+                        <td id="pSakit"></td>
+                    </tr>
+                    <tr>
+                        <td>Izin</td>
+                        <td id="pIzin"></td>
+                    </tr>
+                    <tr>
+                        <td>Tanpa Keterangan</td>
+                        <td id="pAlfa"></td>
+                    </tr>
+                </table>
+            </div>
+            <div>
+                <h4 class="section-title">D. Keputusan & Catatan</h4>
+                <div class="box-catatan">
+                    <p><strong>Catatan Wali Kelas:</strong></p>
+                    <p id="pCatatan"></p>
+                    <hr>
+                    <p><strong>Keputusan:</strong> Berdasarkan pencapaian seluruh kompetensi, peserta didik dinyatakan:
+                        <strong id="pKenaikan"></strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="ttd-area">
+            <div class="ttd-box">
+                <p>Mengetahui,<br>Orang Tua/Wali</p>
+                <br><br><br>
+                <p>____________________</p>
+            </div>
+            <div class="ttd-box">
+                <p>Bitung, <span id="tanggalHariIni"></span><br>Wali Kelas</p>
+                <br><br><br>
+                <p>____________________</p>
+            </div>
+            <div class="ttd-box" style="width: 100%; margin-top: 20px;">
+                <p>Kepala Sekolah</p>
+                <br><br><br>
+                <p>____________________</p>
+            </div>
+        </div>
+
+        <div class="hide-on-print text-center mt-4">
+            <button class="btn btn-success" onclick="window.print()">Cetak / Simpan PDF</button>
+            <button class="btn btn-secondary" onclick="tutupRapot()">Kembali Edit Data</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
